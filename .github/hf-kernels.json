@@ -1,5 +1,6 @@
 {
   "schema": "szl.hf-kernels/v1",
+  "variant_entrypoint": "root-and-nested",
   "$comment": "Consumed by .github/workflows/hf-kernel-publish.yml via scripts/szl_kernel_publish.py. This repository is the single source of the Kernel Hub repo kernels/SZLHOLDINGS/YARQA-ATTN and of the pointer card on its model twin SZLHOLDINGS/YARQA-ATTN. Prune lists name Hub-only files observed on 2026-10-13 (see hf/hub-import/IMPORT.json): stale plates (OPERATIONAL.json pins revision=\"main\" and claims import-LIVE) and stale copies of this source tree on the model twin. The twin keeps its BOM, TRAINING_RECEIPT.json, og-card.png, LICENSE and the SYNTHETIC yarqa_attn.npz, which the pointer card discloses.",
   "kernels": [
     {
