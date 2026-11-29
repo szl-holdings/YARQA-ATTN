@@ -53,7 +53,7 @@ def test_payload_at_head_is_the_torch_ext_package():
     head = _head()
     payload = kp.build_payload(cfg, ROOT, head)
     expected_build = {f"build/{v}/yarqa_attn/{f}" for v in kp.VARIANTS for f in PACKAGE_FILES}
-    expected_build |= {f"build/{v}/metadata.json" for v in kp.VARIANTS}
+    expected_build |= {f"build/{v}/{entry}" for v in kp.VARIANTS for entry in ("metadata.json", "__init__.py")}
     assert {p for p in payload if p.startswith("build/")} == expected_build
     for name in PACKAGE_FILES:
         blob = subprocess.run(["git", "-C", str(ROOT), "cat-file", "blob", f"{head}:torch-ext/yarqa_attn/{name}"],
