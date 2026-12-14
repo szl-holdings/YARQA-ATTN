@@ -35,6 +35,10 @@ We do not copy Dao hopper, Sage `csrc`, vLLM paged `.cu`, cuDNN FMHA, TRT cubins
 Doctrine v11 LOCKED. Λ = Conjecture 1 (advisory; uniqueness OPEN; never a theorem). GitHub bytes are the artifact. Hub is the publish mirror. KERNEL binds Hub after this source lands. No Hub PUT of empty cards.
 
 <!-- SZL-KERNEL-STATUS:import-LIVE:START -->
+## Scope and data boundary
+
+The excerpt identifies a software attention kernel, not a trained model, with no weights. It states no clinical or data-acceptance policy; whether it is non-clinical, accepts PHI or patient data, or is synthetic-only is UNKNOWN.
+
 ## Status
 
 > **MEASURED immutable CPU import — 2026-10-05 UTC.** Kernel Hub revision
@@ -69,6 +73,15 @@ The Kernel Hub repository is written only by this repository's
 [`hf-kernel-publish`](.github/workflows/hf-kernel-publish.yml) workflow. It publishes
 `torch-ext/yarqa_attn` to the `main` and `v1` branches and then verifies, anonymously in a
 fresh runner, that `get_kernel` serves exactly the GitHub source:
+
+## What this is NOT
+
+- It is not a trained model and ships no weights.
+- It is not a Fall 2026 ATELIER weight, a pointer to the Triton trio, an alias of receipt-attn, or a fourth Flash / Flex / paged stack.
+- It is not Flash tiled fused attention, Flex `score_mod` plus block-mask, or paged KV; those three kernels remain separate.
+- It is not the CFD plug-flow product at `github.com/szl-holdings/yarqa`; the irrigation metaphor does not make them the same product.
+- v0 refuses CUDA; GPU cubins are unavailable and not shipped, and no GPU or throughput claim is made.
+- Tokens/s and joules are not claimed, and the measured CPU import is not performance evidence, a provider-SLA claim, or a production-readiness claim.
 
 ```python
 # pip install "kernels>=0.17.2" torch
