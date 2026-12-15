@@ -66,7 +66,15 @@ def test_payload_at_head_is_the_torch_ext_package():
     card = payload["README.md"].decode("utf-8")
     assert f'get_kernel("{REPO_ID}", version=1, trust_remote_code=True)' in card
     assert "REPLACE_WITH" not in card and 'revision="main"' not in card
-    assert "yarqa_attn.npz" in card and "SYNTHETIC" in card
+    assert_pointer_claims_only_existing_files(card)
+
+
+def assert_pointer_claims_only_existing_files(card: str) -> None:
+    # The model twin was recreated on 2026-11-26 and holds README, LICENSE, NOTICE,
+    # RESURRECTION_RECEIPT.json and assets/ only. The pointer card must not name Hub files that
+    # are not there.
+    for missing in ("TRAINING_RECEIPT.json", "model-bom.cdx.json", "og-card.png", "yarqa_attn.npz"):
+        assert missing not in card, missing
 
 
 def test_prune_lists_keep_receipts_and_disclosed_weights():
@@ -86,7 +94,7 @@ def test_twin_pointer_card_passes_the_publisher_lint():
     text = kp.render_card(cfg, (ROOT / cfg.twin.card).read_text(encoding="utf-8"), cfg.twin.card)
     kp.lint_card(cfg, text, cfg.twin.card, require_usage=True)
     assert f"https://huggingface.co/kernels/{REPO_ID}" in text
-    assert "yarqa_attn.npz" in text and "SYNTHETIC" in text
+    assert_pointer_claims_only_existing_files(text)
 
 
 def test_no_floating_main_loads_in_source():
