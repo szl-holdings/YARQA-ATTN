@@ -61,9 +61,8 @@ attn = get_kernel("SZLHOLDINGS/YARQA-ATTN", version=1, trust_remote_code=True)
 ## What it is not
 
 **Not a Fall 2026 ATELIER weight.** No tensors in this kernel. The model twin
-`SZLHOLDINGS/YARQA-ATTN` keeps `yarqa_attn.npz`, a small SYNTHETIC attention-gate
-silhouette described by its `TRAINING_RECEIPT.json`; the kernel never loads it, and it
-carries no benchmark or capability claim. Not an alias of
+`SZLHOLDINGS/YARQA-ATTN` is a pointer card only; it holds no weights and no receipts,
+and this kernel carries no benchmark or capability claim. Not an alias of
 [`szl-receipt-attn`](https://github.com/szl-holdings/szl-receipt-attn). Not a pointer
 at the Triton trio (`szl-receipt-attn`, `szl-maskmod`, `szl-block-kv`); those three
 stay separate, and a11oy-net must not list this as a fourth Flash / Flex / paged stack.

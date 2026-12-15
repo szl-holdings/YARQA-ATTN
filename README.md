@@ -95,7 +95,7 @@ the `v1` branch to its Kernel Hub commit (`HfApi().list_repo_refs(..., repo_type
 and pass it as `revision=`; `SZL_KERNEL_SOURCE.json` on the Hub names the GitHub commit it
 was built from. The 2026-10-05 measurement above is historical: it pinned the pre-pipeline
 Kernel Hub commit `4e0828e`. The model twin `SZLHOLDINGS/YARQA-ATTN` is a pointer only; it
-keeps `yarqa_attn.npz`, a small SYNTHETIC silhouette that the kernel never loads.
+holds no weights, no training receipt and no BOM.
 
 Source tree (labeled; not a Hub load; not import-LIVE):
 

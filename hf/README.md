@@ -64,8 +64,9 @@ twins. Its configuration is [`.github/hf-kernels.json`](../.github/hf-kernels.js
 - **Model twin** (`SZLHOLDINGS/YARQA-ATTN`), only after verification passes: `README.md` becomes
   [`model-twin-pointer.md`](model-twin-pointer.md), and the stale source copies (`torch-ext/`,
   `tests/`, `yarqa.py`, `example.py`, `build.toml`, `flake.nix`, `pyproject.toml`, `CARD.md`) and
-  plates are pruned. `yarqa_attn.npz` (SYNTHETIC), `TRAINING_RECEIPT.json`, `bom/`, `LICENSE` and
-  `og-card.png` are kept; the pointer card discloses the NPZ.
+  plates are pruned. `LICENSE` and other files already on the twin are kept. As of 2026-12-15 the twin
+  holds only README, LICENSE, NOTICE, RESURRECTION_RECEIPT.json and `assets/` (it was recreated on
+  2026-11-26); the pointer card claims no other artifact.
 
 Triggers: a published release publishes its tag; `workflow_dispatch` (default branch only;
 `dry_run` plans without writing) repairs or publishes a chosen ref; pull requests build and load
@@ -81,4 +82,4 @@ Read the numbers from `hub-import/IMPORT.json`; the points below are what they m
 
 - **The Hub kernel build matches this tree's `torch-ext/yarqa_attn/` sources**; only the card differs. Of the three kernels in this batch, this one is closest to publishable.
 - **Hub-only receipts.** `BENCH.laptop-blackwell.json` and `OPERATIONAL.json` exist only on the Hub. The staged card cites them as `REPORTED`, not `MEASURED`.
-- **Other writers.** The model twin also carries `yarqa.py`, uploaded by `szl-holdings/a11oy` `atelier-hub-publish.yml` (a cross-writer the plan retires), plus Hub-only `TRAINING_RECEIPT.json`, `yarqa_attn.npz`, `bom/model-bom.cdx.json` and a Hub copy of `CARD.md`. Its card thumbnail `og-card.png` exists only on the Hub; the staged card does not reference it.
+- **Other writers.** The model twin also carries `yarqa.py`, uploaded by `szl-holdings/a11oy` `atelier-hub-publish.yml` (a cross-writer the plan retires), plus (as of the 2026-10-13 import, historical) Hub-only `TRAINING_RECEIPT.json`, `yarqa_attn.npz`, `bom/model-bom.cdx.json`, `og-card.png` and a Hub copy of `CARD.md`. The twin was recreated on 2026-11-26 and none of those files are on it now.

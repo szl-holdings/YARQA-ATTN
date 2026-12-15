@@ -29,10 +29,10 @@ The source of truth is [{{GITHUB_REPOSITORY}}](https://github.com/{{GITHUB_REPOS
 Its `hf-kernel-publish` workflow builds the kernel, verifies it through `get_kernel`, and
 then updates this pointer. Commits of this model repository are not kernel revisions.
 
-## What else is in this repository
+## What is in this repository
 
-- `yarqa_attn.npz` is a small **SYNTHETIC** attention-gate silhouette (route vs refuse),
-  described by `TRAINING_RECEIPT.json` next to it. It is not loaded by the kernel, is not a
-  trained production model, and carries no benchmark or capability claim. The kernel itself
-  ships no weights.
-- `bom/model-bom.cdx.json`, `LICENSE` and `og-card.png` are kept as uploaded.
+This repository was recreated on 2026-11-26 (see `RESURRECTION_RECEIPT.json`). It holds this
+card, `LICENSE`, `NOTICE`, `RESURRECTION_RECEIPT.json` and `assets/` artwork, and nothing else.
+It carries no weights, no training receipt, no bill of materials and no benchmark or
+capability claim; the kernel itself ships no weights. Artifacts that older versions of this
+card described were never re-uploaded after the recreation, and this card does not claim them.
