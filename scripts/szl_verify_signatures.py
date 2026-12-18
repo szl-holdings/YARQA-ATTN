@@ -55,10 +55,25 @@ def verify_variant(meta: Path, identity_repo: str, workflow: str) -> dict:
 
 def clone(hub: str, revision: str, into: Path) -> Path:
     url = f"https://huggingface.co/kernels/{hub}"
-    subprocess.run(["git", "-c", "credential.helper=", "clone", "-q", "--depth", "1", "--branch", revision,
-                    "--filter=blob:none", "--sparse", url, str(into)], check=True,
-                   env={"GIT_TERMINAL_PROMPT": "0", "GIT_LFS_SKIP_SMUDGE": "1", "PATH": "/usr/bin:/bin"})
-    subprocess.run(["git", "-C", str(into), "sparse-checkout", "set", "build"], check=True)
+    env = {"GIT_TERMINAL_PROMPT": "0", "GIT_LFS_SKIP_SMUDGE": "1", "PATH": "/usr/bin:/bin"}
+    git = ["git", "-c", "credential.helper="]
+    if re.fullmatch(r"[0-9a-fA-F]{40}", revision):
+        # --branch accepts branch/tag names, not immutable commit IDs.
+        # Fetch exactly the requested object, never fall back to a moving ref.
+        subprocess.run([*git, "init", "-q", str(into)], check=True, env=env)
+        local = [*git, "-C", str(into)]
+        subprocess.run([*local, "remote", "add", "origin", url], check=True, env=env)
+        subprocess.run([*local, "sparse-checkout", "set", "build"], check=True, env=env)
+        subprocess.run([*local, "fetch", "--depth", "1", "--filter=blob:none", "origin", revision],
+                       check=True, env=env)
+        subprocess.run([*local, "checkout", "-q", "--detach", "FETCH_HEAD"], check=True, env=env)
+        actual = subprocess.check_output([*local, "rev-parse", "HEAD"], env=env, text=True).strip()
+        if actual != revision.lower():
+            raise ValueError("fetched kernel revision does not match requested commit")
+    else:
+        subprocess.run([*git, "clone", "-q", "--depth", "1", "--branch", revision,
+                        "--filter=blob:none", "--sparse", url, str(into)], check=True, env=env)
+        subprocess.run([*git, "-C", str(into), "sparse-checkout", "set", "build"], check=True, env=env)
     return into
 
 
