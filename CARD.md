@@ -60,9 +60,11 @@ attn = get_kernel("SZLHOLDINGS/YARQA-ATTN", version=1, trust_remote_code=True)
 
 ## What it is not
 
-**Not a Fall 2026 ATELIER weight.** No tensors in this kernel. The model twin
-`SZLHOLDINGS/YARQA-ATTN` is a pointer card only; it holds no weights and no receipts,
-and this kernel carries no benchmark or capability claim. Not an alias of
+**Not a Fall 2026 ATELIER weight.** The model repository
+[`SZLHOLDINGS/YARQA-ATTN`](https://huggingface.co/SZLHOLDINGS/YARQA-ATTN/tree/ee4e9dca8fc910cb2808dca2827db33b7d2a8e68)
+holds a pointer to the kernel and a `RESURRECTION_RECEIPT.json` documenting
+its recreation. That revision contains no training receipt or model weights.
+The kernel makes no benchmark or capability claim. Not an alias of
 [`szl-receipt-attn`](https://github.com/szl-holdings/szl-receipt-attn). Not a pointer
 at the Triton trio (`szl-receipt-attn`, `szl-maskmod`, `szl-block-kv`); those three
 stay separate, and a11oy-net must not list this as a fourth Flash / Flex / paged stack.
@@ -135,8 +137,8 @@ attn = get_kernel("SZLHOLDINGS/YARQA-ATTN", revision=pin, trust_remote_code=["SZ
 ```
 
 A GitHub source commit or a model-twin revision is not a Kernel Hub revision. The
-model twin carries only a pointer to the Kernel Hub repository. Publication does not
-qualify performance, GPU execution, the model-twin NPZ artifact or production use.
+model card directs consumers to the Kernel Hub repository. Publication alone
+provides no evidence of performance, GPU execution or production readiness.
 
 Publication context is recorded in [hf/README.md](https://github.com/szl-holdings/YARQA-ATTN/blob/main/hf/README.md).
 

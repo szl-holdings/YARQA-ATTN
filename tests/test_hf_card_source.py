@@ -38,3 +38,14 @@ def test_card_front_matter_names_this_repo_and_license():
     assert f"  source_repo: szl-holdings/{_REPO}" in front_matter
     license_text = (_ROOT / "LICENSE").read_text(encoding="utf-8")
     assert "Apache License" in license_text and "Version 2.0" in license_text
+
+
+def test_card_and_pointer_distinguish_recreation_from_training():
+    """The model repository was recreated without the old NPZ or training receipt."""
+    for path in ("CARD.md", "hf/model-twin-pointer.md"):
+        card = (_ROOT / path).read_text(encoding="utf-8")
+        assert "RESURRECTION_RECEIPT.json" in card
+        assert "no training receipt" in card.lower()
+        assert "no receipts" not in card.lower()
+        assert "yarqa_attn.npz" not in card.lower()
+        assert "model-twin NPZ artifact" not in card
